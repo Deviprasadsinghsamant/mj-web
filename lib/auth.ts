@@ -9,15 +9,7 @@ import {
     type User,
 } from "firebase/auth";
 import { getFirebaseAuth } from "./firebase";
-
-export type UserRole = "admin" | "staff" | "student" | "public";
-
-export interface AuthUser {
-    uid: string;
-    email: string | null;
-    displayName: string | null;
-    role: UserRole;
-}
+import type { UserRole, AuthUser } from "../../../shared/types";
 
 /**
  * Sign in with email and password.

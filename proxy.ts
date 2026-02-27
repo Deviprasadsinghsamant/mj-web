@@ -1,5 +1,5 @@
-// Next.js Middleware
-// ──────────────────
+// Next.js Proxy (was Middleware)
+// ─────────────────────────────
 // Route protection based on authentication state.
 // In production, this would verify Firebase session cookies.
 
@@ -12,7 +12,8 @@ const protectedRoutes = ["/admin", "/staff"];
 // Routes that should redirect if already authenticated
 const authRoutes = ["/login"];
 
-export function middleware(request: NextRequest) {
+
+export default function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
     // Check for session cookie (set by Firebase Auth on login)
